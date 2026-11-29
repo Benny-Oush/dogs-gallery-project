@@ -6,6 +6,7 @@ const {
   getAllUsers,
   getUserFavoritePictures,
   addFavoritePicture,
+  removeFavoritePicture,
 } = require("../controllers/gallery.js");
 
 const router = new express.Router();
@@ -19,13 +20,27 @@ router.get("/favorites/:username", async (req, res) => {
   }
 });
 
-router.post("/favorites", async (req, res) => {
+router.post("/favorite", async (req, res) => {
   try {
     const { username, image_url } = req.body;
     const result = await addFavoritePicture(username, image_url);
     res.status(201).json({ success: true, favorite: result });
   } catch (err) {
     res.status(500).json({ success: false, error: err.toString() });
+  }
+});
+
+router.delete("/favorite/:username/:image_url", async (req, res) => {
+  try {
+    const { username, image_url } = req.params;
+    const result = await removeFavoritePicture(username, image_url);
+    if (!result) {
+      res.status(404).json({ success: false, error: "Not found" });
+    } else {
+      res.status(200).json({ success: true, result });
+    }
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.toString() });
   }
 });
 

@@ -55,6 +55,11 @@ async function addFavoritePicture(username, image_url) {
   return favorite;
 }
 
+async function removeFavoritePicture(username, image_url) {
+  const favorite = await Favorite.findOneAndDelete({ username, image_url });
+  return favorite;
+}
+
 module.exports = {
   loginOrCreateUser,
   changeProfilePicture,
@@ -62,4 +67,5 @@ module.exports = {
   getAllUsers,
   getUserFavoritePictures,
   addFavoritePicture,
+  removeFavoritePicture,
 };
