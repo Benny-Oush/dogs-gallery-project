@@ -26,7 +26,7 @@ router.post("/favorite", async (req, res) => {
     const result = await addFavoritePicture(username, image_url);
     res.status(201).json({ success: true, favorite: result });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.toString() });
+    res.status(409).json({ success: false, error: err.toString() });
   }
 });
 
