@@ -30,9 +30,9 @@ router.post("/favorite", async (req, res) => {
   }
 });
 
-router.delete("/favorite/:username/:image_url", async (req, res) => {
+router.delete("/favorite", async (req, res) => {
   try {
-    const { username, image_url } = req.params;
+    const { username, image_url } = req.body;
     const result = await removeFavoritePicture(username, image_url);
     if (!result) {
       res.status(404).json({ success: false, error: "Not found" });
@@ -63,7 +63,7 @@ router.post("/login", async (req, res) => {
   }
 });
 
-router.patch("/profile", async (req, es) => {
+router.patch("/profile", async (req, res) => {
   try {
     const { username, profile_picture } = req.body;
     const result = await changeProfilePicture(username, profile_picture);
