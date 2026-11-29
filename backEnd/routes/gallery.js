@@ -16,7 +16,7 @@ router.get("/favorites/:username", async (req, res) => {
     const result = await getUserFavoritePictures(req.params.username);
     res.status(200).json({ success: true, favorites: result });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.toString() });
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
@@ -26,7 +26,7 @@ router.post("/favorite", async (req, res) => {
     const result = await addFavoritePicture(username, image_url);
     res.status(201).json({ success: true, favorite: result });
   } catch (err) {
-    res.status(409).json({ success: false, error: err.toString() });
+    res.status(409).json({ success: false, error: err.message });
   }
 });
 
@@ -40,7 +40,7 @@ router.delete("/favorite", async (req, res) => {
       res.status(200).json({ success: true, result });
     }
   } catch (err) {
-    res.status(400).json({ success: false, error: err.toString() });
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
@@ -49,7 +49,7 @@ router.get("/users", async (req, res) => {
     const result = await getAllUsers();
     res.status(200).json({ success: true, users: result });
   } catch (err) {
-    res.status(500).json({ success: false, error: err.toString() });
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
@@ -59,7 +59,7 @@ router.post("/login", async (req, res) => {
     const result = await loginOrCreateUser(username, profile_picture);
     res.status(200).json({ success: true, result });
   } catch (err) {
-    res.status(400).json({ success: false, error: err.toString() });
+    res.status(400).json({ success: false, error: err.message });
   }
 });
 
@@ -73,7 +73,7 @@ router.patch("/profile", async (req, res) => {
       res.status(200).json({ success: true, result });
     }
   } catch (err) {
-    res.status(400).json({ success: false, error: err.toString() });
+    res.status(400).json({ success: false, error: err.message });
   }
 });
 
@@ -87,7 +87,7 @@ router.delete("/user/:username", async (req, res) => {
       res.status(200).json({ success: true, result });
     }
   } catch (err) {
-    res.status(400).json({ success: false, error: err.toString() });
+    res.status(400).json({ success: false, error: err.message });
   }
 });
 
