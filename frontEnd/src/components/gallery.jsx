@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getAllBreeds, getBreedImages } from "../utiles/api";
+import { getAllBreeds, getBreedImages, getUserFavorites } from "../utiles/api";
 import Picture from "./picture";
 
 export default function Gallery({ currentUser }) {
   const { breed: routeBreed } = useParams();
   const navigate = useNavigate();
-  const breed = routeBreed || "";
+  const breed = routeBreed || localStorage.getItem('current-breed') || "";
 
   const [breeds, setBreeds] = useState([]);
   const [images, setImages] = useState([]);
@@ -38,6 +38,41 @@ export default function Gallery({ currentUser }) {
   useEffect(() => {
     let active = true;
 
+    if (!currentUser?.username) {
+      Promise.resolve().then(() => {
+        if (active) setSavedImages(new Set());
+      });
+      return () => {
+        active = false;
+      };
+    }
+
+    getUserFavorites(currentUser.username)
+      .then((items) => {
+        if (active) {
+          setSavedImages(
+            new Set(
+              (items || [])
+                .map((item) =>
+                  typeof item === "string" ? item : item.image_url,
+                )
+                .filter(Boolean),
+            ),
+          );
+        }
+      })
+      .catch(() => {
+        if (active) setSavedImages(new Set());
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.username]);
+
+  useEffect(() => {
+    let active = true;
+
     if (!breed) {
       return () => {
         active = false;
@@ -50,6 +85,7 @@ export default function Gallery({ currentUser }) {
           setImages(Array.isArray(items) ? items : []);
           setError("");
           setLoadedBreed(breed);
+          localStorage.setItem('current-breed', breed)
         }
       })
       .catch((err) => {

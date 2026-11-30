@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   addFavorite,
   changeProfilePicture,
@@ -9,11 +10,14 @@ export default function Picture({
   imageUrl,
   currentUser,
   isFavorite = false,
+  canRemoveFavorite = true,
   onFavoriteChange,
   onProfilePictureChange,
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  const location = useLocation();
 
   async function performAction(action) {
     if (!currentUser?.username || !imageUrl || busy) return;
@@ -60,27 +64,38 @@ export default function Picture({
       {currentUser?.username && (
         <div className="picture-actions">
           {isFavorite ? (
-            <>
-              <button type="button" onClick={handleRemoveFavorite} disabled={busy}>
-                    Remove favorite
-              </button>
+            canRemoveFavorite && (
               <button
                 type="button"
-                onClick={handleSetProfilePicture}
+                onClick={handleRemoveFavorite}
                 disabled={busy}
               >
-                Set as profile picture
+                Remove favorite
               </button>
-            </>
+            )
           ) : (
             <button type="button" onClick={handleAddFavorite} disabled={busy}>
               Add to favorites
             </button>
           )}
+
+          {!location.pathname.startsWith("/gallery") && (
+            <button
+              type="button"
+              onClick={handleSetProfilePicture}
+              disabled={busy}
+            >
+              Set as profile picture
+            </button>
+          )}
         </div>
       )}
 
-      {error && <p role="alert" className="picture-error">{error}</p>}
+      {error && (
+        <p role="alert" className="picture-error">
+          {error}
+        </p>
+      )}
     </article>
   );
 }

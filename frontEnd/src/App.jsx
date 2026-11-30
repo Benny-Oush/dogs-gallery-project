@@ -6,7 +6,7 @@ import Menu from "./components/menu";
 import Users from "./components/users";
 
 export default function App() {
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(JSON.parse(localStorage.getItem('current-user')) || null);
 
   return (
     <BrowserRouter>

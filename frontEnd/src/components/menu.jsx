@@ -33,6 +33,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
     try {
       const user = await loginOrCreateUser(name);
       onCurrentUserChange(user);
+      localStorage.setItem('current-user', JSON.stringify(user))
       setUsername("");
       setLoginOpen(false);
       setMenuOpen(false);

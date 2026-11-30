@@ -108,6 +108,7 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
                 imageUrl={imageUrl}
                 currentUser={currentUser}
                 isFavorite={isOwnFavorites || currentUserFavorites.has(imageUrl)}
+                canRemoveFavorite={isOwnFavorites}
                 onFavoriteChange={handleFavoriteChange}
                 onProfilePictureChange={onCurrentUserChange}
               />
