@@ -1,0 +1,88 @@
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu-nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menu-nav a.active {
+  color: var(--accent);
+}
+
+.menu-user {
+  position: relative;
+}
+
+.user-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.menu-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-form input,
+.login-form button,
+.user-menu button {
+  padding: 8px;
+}
+
+.app-content {
+  padding-top: 64px;
+}
+
+@media (max-width: 500px) {
+  .top-menu {
+    padding: 8px 12px;
+  }
+
+  .menu-nav {
+    gap: 10px;
+  }
+}

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/8742/8742495.png";
 
 function User({ user, onGoToFavorites }) {
-  const name = user.usernamev.trim();
+  const name = user.username.trim();
   const avatar = user.profile_picture || DEFAULT_AVATAR;
 
   return (
