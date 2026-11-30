@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { getAllUsers } from "../utiles/api";
 import { useNavigate } from "react-router-dom";
 
-const DEFAULT_AVATAR = "https://images.dog.ceo/breeds/hound-afghan/n02088094_1003.jpg";
+const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/8742/8742495.png";
 
 function User({ user, onGoToFavorites }) {
-  const name = user.username;
+  const name = user.usernamev.trim();
   const avatar = user.profile_picture || DEFAULT_AVATAR;
 
   return (
@@ -13,7 +13,7 @@ function User({ user, onGoToFavorites }) {
       <img src={avatar} alt={name} className="user-avatar" />
       <span className="user-name">{name}</span>
       <button type="button" onClick={() => onGoToFavorites(name)}>
-        האהובים של {name}
+       View favorites
       </button>
     </div>
   );
