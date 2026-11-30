@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Favorites from "./components/favorites";
 import Gallery from "./components/gallery";
@@ -6,9 +6,18 @@ import Menu from "./components/menu";
 import Users from "./components/users";
 
 export default function App() {
+  const storageData = localStorage.getItem("current-user");
   const [currentUser, setCurrentUser] = useState(
-    JSON.parse(localStorage.getItem("current-user")) || null,
+    storageData ? JSON.parse(storageData) : null,
   );
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem("current-user", JSON.stringify(currentUser));
+    } else {
+      localStorage.removeItem("current-user");
+    }
+  }, [currentUser]);
 
   return (
     <BrowserRouter>

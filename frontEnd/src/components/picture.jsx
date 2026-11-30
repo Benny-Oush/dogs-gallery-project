@@ -4,7 +4,7 @@ import {
   addFavorite,
   changeProfilePicture,
   removeFavorite,
-} from "../utiles/api";
+} from "../utils/api";
 
 export default function Picture({
   imageUrl,

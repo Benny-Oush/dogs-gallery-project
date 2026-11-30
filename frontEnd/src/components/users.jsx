@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllUsers } from "../utiles/api";
+import { getAllUsers } from "../utils/api";
 import { useNavigate } from "react-router-dom";
 
 const DEFAULT_AVATAR =
@@ -39,17 +39,29 @@ function Users({ currentUser }) {
 
   const otherUsers = users.filter((u) => u.username !== currentUser?.username);
 
+  if (!currentUser) {
+    return (
+      <section className="centered-message-page">
+        <p className="auth-message">Log in to see the users</p>
+      </section>
+    );
+  }
+
   return (
     <div className="users-page">
       <h2>Users</h2>
       <div className="users-grid">
-        {otherUsers.map((u) => (
-          <User
-            key={u._id || u.username}
-            user={u}
-            onGoToFavorites={handleGoToFavorites}
-          />
-        ))}
+        {otherUsers.length > 0 ? (
+          otherUsers.map((u) => (
+            <User
+              key={u._id || u.username}
+              user={u}
+              onGoToFavorites={handleGoToFavorites}
+            />
+          ))
+        ) : (
+          <p className="users-empty-message">No other users yet</p>
+        )}
       </div>
     </div>
   );

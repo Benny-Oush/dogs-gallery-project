@@ -80,7 +80,7 @@
 .user-menu {
   position: absolute;
   top: calc(100% + 12px);
-  right: 0;
+  left: 50%;
   min-width: 220px;
   padding: 12px;
   display: flex;
@@ -91,6 +91,7 @@
   border-radius: 18px;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(16px);
+  transform: translateX(-50%);
 }
 
 .user-menu button {
@@ -119,7 +120,7 @@
 .app-content {
   width: min(100% - 40px, 1240px);
   margin: 0 auto;
-  padding: 118px 0 72px;
+  padding: 96px 0 72px;
 }
 
 .gallery-page,
@@ -133,6 +134,7 @@
 .favorites-page h1,
 .users-page h1,
 .users-page h2 {
+  padding: 20px;
   margin: 0 0 24px;
   color: var(--heading);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -141,18 +143,100 @@
   line-height: 1.05;
 }
 
-.gallery-page > label {
-  display: block;
-  margin: 0 auto 10px;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  font-weight: 650;
+.gallery-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
 }
 
-.gallery-page > select {
-  display: block;
-  width: min(100%, 340px);
-  margin: 0 auto 28px;
+.gallery-breed-picker {
+  padding: 24px 20px;
+  text-align: left;
+  background:
+    linear-gradient(145deg, rgba(231, 242, 236, 0.92), rgba(255, 255, 255, 0.96));
+  border: 1px solid rgba(43, 125, 103, 0.14);
+  border-radius: 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-breed-label {
+  margin: 0 0 14px;
+  color: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.gallery-select-wrap {
+  position: relative;
+}
+
+.gallery-select-trigger {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  color: var(--heading);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(43, 125, 103, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(31, 74, 62, 0.05);
+}
+
+.gallery-select-trigger:hover:not(:disabled) {
+  color: var(--heading);
+  background: #fff;
+  border-color: var(--accent-border);
+}
+
+.gallery-select-chevron {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px 4px 12px;
+  border-right: 2px solid var(--accent-strong);
+  border-bottom: 2px solid var(--accent-strong);
+  transform: rotate(45deg);
+}
+
+.gallery-breed-options {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  max-height: min(280px, calc(100vh - 190px));
+  padding: 7px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-hover);
+}
+
+.gallery-breed-options button {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  color: var(--heading);
+  text-align: left;
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.gallery-breed-options button:hover,
+.gallery-breed-options button[aria-selected="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+.gallery-results > p {
+  margin: 24px auto;
+  color: var(--text-muted);
 }
 
 .gallery-page > p,
@@ -169,6 +253,10 @@
   align-items: start;
   gap: 24px;
   margin-top: 30px;
+}
+
+.pictures-grid {
+  margin: -20px;
 }
 
 .picture-card {
@@ -198,7 +286,7 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: #e9eee9;
-  border-radius: 17px;
+  border-radius: 24px;
   transition: transform 280ms ease;
 }
 
@@ -267,11 +355,44 @@
   margin-top: 4px;
 }
 
+.centered-message-page {
+  min-height: calc(100vh - 190px);
+  display: grid;
+  place-items: center;
+  animation: page-enter 420ms ease both;
+}
+
+.auth-message {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.users-empty-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted);
+  animation: message-enter 300ms ease both;
+}
+
 [role="alert"] {
   color: var(--danger);
 }
 
 @keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-enter {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -319,6 +440,11 @@
   .users-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     gap: 16px;
+  }
+
+  .gallery-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .picture-card,

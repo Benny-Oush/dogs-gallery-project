@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getUserFavorites } from "../utiles/api";
+import { getUserFavorites } from "../utils/api";
 import Picture from "./picture";
 
 export default function Favorites({ currentUser, onCurrentUserChange }) {
@@ -95,8 +95,8 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
 
   if (!username) {
     return (
-      <section className="favorites-page">
-        <p>Log in to view your favorites.</p>
+      <section className="centered-message-page">
+        <p className="auth-message">Log in to view your favorites.</p>
       </section>
     );
   }

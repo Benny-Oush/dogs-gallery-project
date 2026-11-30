@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { deleteUser, loginOrCreateUser } from "../utiles/api";
+import { deleteUser, loginOrCreateUser } from "../utils/api";
 
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/8742/8742495.png";
@@ -45,6 +45,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
   }
 
   function handleLogout() {
+    localStorage.removeItem("current-user");
     onCurrentUserChange(null);
     setLoginOpen(false);
     setMenuOpen(false);
@@ -75,6 +76,13 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
     setError("");
   }
 
+  function handleUserBlur(event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setMenuOpen(false);
+      setLoginOpen(false);
+    }
+  }
+
   return (
     <header className="top-menu">
       <nav className="menu-nav" aria-label="Main navigation">
@@ -83,7 +91,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
         <NavLink to="/users">Users</NavLink>
       </nav>
 
-      <div className="menu-user">
+      <div className="menu-user" onBlur={handleUserBlur}>
         <button
           type="button"
           className="user-summary"
