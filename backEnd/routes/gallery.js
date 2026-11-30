@@ -13,6 +13,13 @@ const router = new express.Router();
 
 router.get("/favorites/:username", async (req, res) => {
   try {
+    const users = await getAllUsers().then((users) =>
+      users.map((user) => user.username),
+    );
+    if (!users.includes(req.params.username)) {
+      res.status(404).json({ success: false, error: "User not found" });
+      return;
+    }
     const result = await getUserFavoritePictures(req.params.username);
     res.status(200).json({ success: true, favorites: result });
   } catch (err) {
@@ -53,6 +60,20 @@ router.get("/users", async (req, res) => {
   }
 });
 
+router.delete("/user/:username", async (req, res) => {
+  try {
+    const username = req.params.username;
+    const result = await deleteUser(username);
+    if (!result) {
+      res.status(404).json({ success: false, error: "User not found" });
+    } else {
+      res.status(200).json({ success: true, result });
+    }
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
 router.post("/login", async (req, res) => {
   try {
     const { username, profile_picture } = req.body;
@@ -67,20 +88,6 @@ router.patch("/profile", async (req, res) => {
   try {
     const { username, profile_picture } = req.body;
     const result = await changeProfilePicture(username, profile_picture);
-    if (!result) {
-      res.status(404).json({ success: false, error: "User not found" });
-    } else {
-      res.status(200).json({ success: true, result });
-    }
-  } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
-  }
-});
-
-router.delete("/user/:username", async (req, res) => {
-  try {
-    const username = req.params.username;
-    const result = await deleteUser(username);
     if (!result) {
       res.status(404).json({ success: false, error: "User not found" });
     } else {
