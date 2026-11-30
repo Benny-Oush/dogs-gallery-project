@@ -6,7 +6,7 @@ import Picture from "./picture";
 export default function Gallery({ currentUser }) {
   const { breed: routeBreed } = useParams();
   const navigate = useNavigate();
-  const breed = routeBreed || localStorage.getItem('current-breed') || "";
+  const breed = routeBreed || localStorage.getItem("current-breed") || "";
 
   const [breeds, setBreeds] = useState([]);
   const [images, setImages] = useState([]);
@@ -85,7 +85,7 @@ export default function Gallery({ currentUser }) {
           setImages(Array.isArray(items) ? items : []);
           setError("");
           setLoadedBreed(breed);
-          localStorage.setItem('current-breed', breed)
+          localStorage.setItem("current-breed", breed);
         }
       })
       .catch((err) => {

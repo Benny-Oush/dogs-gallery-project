@@ -6,21 +6,17 @@ import Menu from "./components/menu";
 import Users from "./components/users";
 
 export default function App() {
-  const [currentUser, setCurrentUser] = useState(JSON.parse(localStorage.getItem('current-user')) || null);
+  const [currentUser, setCurrentUser] = useState(
+    JSON.parse(localStorage.getItem("current-user")) || null,
+  );
 
   return (
     <BrowserRouter>
-      <Menu
-        currentUser={currentUser}
-        onCurrentUserChange={setCurrentUser}
-      />
+      <Menu currentUser={currentUser} onCurrentUserChange={setCurrentUser} />
 
       <main className="app-content">
         <Routes>
-          <Route
-            path="/"
-            element={<Gallery currentUser={currentUser} />}
-          />
+          <Route path="/" element={<Gallery currentUser={currentUser} />} />
           <Route
             path="/gallery"
             element={<Gallery currentUser={currentUser} />}
@@ -38,10 +34,7 @@ export default function App() {
               />
             }
           />
-          <Route
-            path="/users"
-            element={<Users currentUser={currentUser} />}
-          />
+          <Route path="/users" element={<Users currentUser={currentUser} />} />
           <Route
             path="/users/:username"
             element={

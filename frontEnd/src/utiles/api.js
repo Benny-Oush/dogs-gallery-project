@@ -1,17 +1,17 @@
-const baseURL = 'http://localhost:3000/gallery';
-const dogApiURL= "https://dog.ceo/api";
+const baseURL = "http://localhost:3000/gallery";
+const dogApiURL = "https://dog.ceo/api";
 
-async function request(url,options ={}){
-    const res = await fetch(url,{
-        headers: { "content-type": "application/json", ...(options.headers || {})},
-        ...options,
-    });
-    const data = await res.json();
+async function request(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { "content-type": "application/json", ...(options.headers || {}) },
+    ...options,
+  });
+  const data = await res.json();
 
-    if (!res.ok || data.success === false){
-        throw new Error(data.error || "Request failed");
-    }
-    return data;
+  if (!res.ok || data.success === false) {
+    throw new Error(data.error || "Request failed");
+  }
+  return data;
 }
 async function loginOrCreateUser(username, profile_picture = null) {
   const data = await request(`${baseURL}/login`, {
@@ -35,14 +35,19 @@ async function changeProfilePicture(username, profile_picture) {
 }
 
 async function deleteUser(username) {
-  const data = await request(`${baseURL}/user/${encodeURIComponent(username)}`, {
-    method: "DELETE",
-  });
+  const data = await request(
+    `${baseURL}/user/${encodeURIComponent(username)}`,
+    {
+      method: "DELETE",
+    },
+  );
   return data.result;
 }
 
 async function getUserFavorites(username) {
-  const data = await request(`${baseURL}/favorites/${encodeURIComponent(username)}`);
+  const data = await request(
+    `${baseURL}/favorites/${encodeURIComponent(username)}`,
+  );
   return data.favorites;
 }
 
@@ -72,7 +77,9 @@ async function getAllBreeds() {
 }
 
 async function getBreedImages(breed) {
-  const res = await fetch(`${dogApiURL}/breed/${encodeURIComponent(breed)}/images`);
+  const res = await fetch(
+    `${dogApiURL}/breed/${encodeURIComponent(breed)}/images`,
+  );
   const data = await res.json();
   if (!res.ok || data.status !== "success") {
     throw new Error("Failed to fetch breed images");

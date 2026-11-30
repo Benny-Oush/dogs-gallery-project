@@ -48,22 +48,32 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
   useEffect(() => {
     let active = true;
     if (!currentUser?.username) {
-      return () => { active = false; };
+      return () => {
+        active = false;
+      };
     }
 
     getUserFavorites(currentUser.username)
       .then((items) => {
         if (active) {
-          setCurrentUserFavorites(new Set((items || []).map((item) =>
-            typeof item === "string" ? item : item.image_url,
-          ).filter(Boolean)));
+          setCurrentUserFavorites(
+            new Set(
+              (items || [])
+                .map((item) =>
+                  typeof item === "string" ? item : item.image_url,
+                )
+                .filter(Boolean),
+            ),
+          );
         }
       })
       .catch(() => {
         if (active) setCurrentUserFavorites(new Set());
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [currentUser?.username]);
 
   function handleFavoriteChange(imageUrl, isFavorite) {
@@ -74,18 +84,34 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
       return next;
     });
     if (isOwnFavorites && !isFavorite) {
-      setFavorites((items) => items.filter((item) =>
-        (typeof item === "string" ? item : item.image_url) !== imageUrl,
-      ));
+      setFavorites((items) =>
+        items.filter(
+          (item) =>
+            (typeof item === "string" ? item : item.image_url) !== imageUrl,
+        ),
+      );
     }
   }
 
   if (!username) {
-    return <section className="favorites-page"><p>Log in to view your favorites.</p></section>;
+    return (
+      <section className="favorites-page">
+        <p>Log in to view your favorites.</p>
+      </section>
+    );
   }
-  if (loading) return <section className="favorites-page"><p>Loading favorites…</p></section>;
+  if (loading)
+    return (
+      <section className="favorites-page">
+        <p>Loading favorites…</p>
+      </section>
+    );
   if (error && favorites.length === 0) {
-    return <section className="favorites-page"><p role="alert">{error}</p></section>;
+    return (
+      <section className="favorites-page">
+        <p role="alert">{error}</p>
+      </section>
+    );
   }
 
   return (
@@ -99,7 +125,8 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
       ) : (
         <div className="pictures-grid">
           {favorites.map((favorite) => {
-            const imageUrl = typeof favorite === "string" ? favorite : favorite.image_url;
+            const imageUrl =
+              typeof favorite === "string" ? favorite : favorite.image_url;
             if (!imageUrl) return null;
 
             return (
@@ -107,7 +134,9 @@ export default function Favorites({ currentUser, onCurrentUserChange }) {
                 key={imageUrl}
                 imageUrl={imageUrl}
                 currentUser={currentUser}
-                isFavorite={isOwnFavorites || currentUserFavorites.has(imageUrl)}
+                isFavorite={
+                  isOwnFavorites || currentUserFavorites.has(imageUrl)
+                }
                 canRemoveFavorite={isOwnFavorites}
                 onFavoriteChange={handleFavoriteChange}
                 onProfilePictureChange={onCurrentUserChange}

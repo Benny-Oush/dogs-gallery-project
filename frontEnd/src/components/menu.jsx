@@ -33,7 +33,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
     try {
       const user = await loginOrCreateUser(name);
       onCurrentUserChange(user);
-      localStorage.setItem('current-user', JSON.stringify(user))
+      localStorage.setItem("current-user", JSON.stringify(user));
       setUsername("");
       setLoginOpen(false);
       setMenuOpen(false);
@@ -49,7 +49,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
     setLoginOpen(false);
     setMenuOpen(false);
   }
-    
+
   async function handleDeleteUser() {
     if (!window.confirm(`Delete the account "${currentUser.username}"?`)) {
       return;
