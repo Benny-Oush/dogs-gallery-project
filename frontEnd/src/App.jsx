@@ -4,6 +4,7 @@ import Favorites from "./components/favorites";
 import Gallery from "./components/gallery";
 import Menu from "./components/menu";
 import Users from "./components/users";
+import Home from "./components/home";
 
 export default function App() {
   const storageData = localStorage.getItem("current-user");
@@ -25,7 +26,7 @@ export default function App() {
 
       <main className="app-content">
         <Routes>
-          <Route path="/" element={<Gallery currentUser={currentUser} />} />
+          <Route path="/" element={<Home />} />
           <Route
             path="/gallery"
             element={<Gallery currentUser={currentUser} />}

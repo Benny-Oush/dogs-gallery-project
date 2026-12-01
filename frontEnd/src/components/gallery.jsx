@@ -1,21 +1,56 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getAllBreeds, getBreedImages } from "../utils/api";
+import { getAllBreeds, getBreedImages, getUserFavorites } from "../utils/api";
 import Picture from "./picture";
 
 export default function Gallery({ currentUser }) {
   const { breed: routeBreed } = useParams();
   const navigate = useNavigate();
-  const breed = routeBreed || localStorage.getItem('current-breed') || null;
+  const breed = routeBreed || localStorage.getItem("current-breed") || null;
 
   const [breeds, setBreeds] = useState([]);
   const [images, setImages] = useState([]);
   const [loadingBreeds, setLoadingBreeds] = useState(true);
   const [loadedBreed, setLoadedBreed] = useState("");
   const [error, setError] = useState("");
-  const [savedImages, setSavedImages] = useState(() => new Set());
+  const [savedImages, setSavedImages] = useState(new Set());
   const [isBreedMenuOpen, setIsBreedMenuOpen] = useState(false);
   const loadingImages = Boolean(breed) && loadedBreed !== breed;
+
+  useEffect(() => {
+    let active = true;
+
+    if (!currentUser?.username) {
+      Promise.resolve().then(() => {
+        if (active) setSavedImages(new Set());
+      });
+      return () => {
+        active = false;
+      };
+    }
+
+    getUserFavorites(currentUser.username)
+      .then((list) => {
+        if (active) {
+          setSavedImages(
+            new Set(
+              (list || [])
+                .map((favorite) =>
+                  typeof favorite === "string" ? favorite : favorite.image_url,
+                )
+                .filter(Boolean),
+            ),
+          );
+        }
+      })
+      .catch(() => {
+        if (active) setSavedImages(new Set());
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.username]);
 
   useEffect(() => {
     let active = true;
@@ -51,7 +86,7 @@ export default function Gallery({ currentUser }) {
           setImages(Array.isArray(items) ? items : []);
           setError("");
           setLoadedBreed(breed);
-          localStorage.setItem('current-breed', breed)
+          localStorage.setItem("current-breed", breed);
         }
       })
       .catch((err) => {
@@ -83,7 +118,7 @@ export default function Gallery({ currentUser }) {
 
   return (
     <section className="gallery-page" aria-labelledby="gallery-heading">
-      <h1 id="gallery-heading">Dog gallery</h1>
+      <h1 id="gallery-heading">Gallery</h1>
 
       <div className="gallery-layout">
         <aside className="gallery-breed-picker">
@@ -112,17 +147,17 @@ export default function Gallery({ currentUser }) {
 
             {isBreedMenuOpen && (
               <div className="gallery-breed-options" role="listbox">
-              {breeds.map((item) => (
-                <button
-                  type="button"
-                  key={item}
-                  role="option"
-                  aria-selected={breed?.toLowerCase() === item}
-                  onClick={() => handleBreedChange(item)}
-                >
-                  {item.charAt(0).toUpperCase() + item.slice(1)}
-                </button>
-              ))}
+                {breeds.map((item) => (
+                  <button
+                    type="button"
+                    key={item}
+                    role="option"
+                    aria-selected={breed?.toLowerCase() === item}
+                    onClick={() => handleBreedChange(item)}
+                  >
+                    {item.charAt(0).toUpperCase() + item.slice(1)}
+                  </button>
+                ))}
               </div>
             )}
           </div>

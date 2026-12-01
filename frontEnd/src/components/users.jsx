@@ -42,7 +42,7 @@ function Users({ currentUser }) {
   if (!currentUser) {
     return (
       <section className="centered-message-page">
-        <p className="auth-message">Log in to see the users</p>
+        <p className="auth-message">Log in to see the users.</p>
       </section>
     );
   }

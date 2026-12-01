@@ -17,8 +17,7 @@
 
 .menu-nav {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 20px;
 }
 
 .menu-nav a {
@@ -67,6 +66,7 @@
 .user-summary:hover {
   border-color: var(--accent-border);
   background: var(--accent-soft);
+  color: #fff6f6;
 }
 
 .menu-avatar {
@@ -123,6 +123,42 @@
   padding: 96px 0 72px;
 }
 
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home {
+  animation: fadeInSlide 0.4s ease-out forwards;
+  transition: 0.3s ease;
+  max-width: 750px;
+  margin-top: 50px;
+  justify-self: center;
+  text-align: center;
+  padding: 20px 40px;
+  border-radius: 50px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.322) inset;
+  p {
+    font-size: 20px;
+  }
+  h1 {
+    font-size: 30px;
+    padding: 20px 0 10px;
+  }
+}
+
+.header {
+  margin-top: 10px;
+  animation: fadeInSlide 0.4s ease-out forwards;
+  font-size: 55px;
+}
+
 .gallery-page,
 .favorites-page,
 .users-page {
@@ -151,10 +187,14 @@
 }
 
 .gallery-breed-picker {
+  margin-bottom: 50px;
   padding: 24px 20px;
   text-align: left;
-  background:
-    linear-gradient(145deg, rgba(231, 242, 236, 0.92), rgba(255, 255, 255, 0.96));
+  background: linear-gradient(
+    145deg,
+    rgba(231, 242, 236, 0.92),
+    rgba(255, 255, 255, 0.96)
+  );
   border: 1px solid rgba(43, 125, 103, 0.14);
   border-radius: 30px;
   box-shadow: var(--shadow-card);
@@ -256,7 +296,7 @@
 }
 
 .pictures-grid {
-  margin: -20px;
+  margin-top: -50px;
 }
 
 .picture-card {
@@ -312,6 +352,10 @@
   margin: 10px 2px 2px;
   color: var(--danger);
   font-size: 0.84rem;
+}
+
+#favorites-heading {
+  margin-bottom: 80px;
 }
 
 .user-card {

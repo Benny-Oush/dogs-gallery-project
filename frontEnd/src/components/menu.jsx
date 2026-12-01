@@ -86,6 +86,7 @@ export default function Menu({ currentUser, onCurrentUserChange }) {
   return (
     <header className="top-menu">
       <nav className="menu-nav" aria-label="Main navigation">
+        <NavLink to="/">Home</NavLink>
         <NavLink to="/gallery">Gallery</NavLink>
         <NavLink to="/favorites">Favorites</NavLink>
         <NavLink to="/users">Users</NavLink>
