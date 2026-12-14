@@ -1,5 +1,5 @@
 const baseURL = "http://localhost:3000/gallery";
-const authURL = "http://localhost:3000/authentication";
+const authURL = "http://localhost:3000/auth";
 const dogApiURL = "https://dog.ceo/api";
 
 async function request(url, options = {}) {
@@ -31,12 +31,12 @@ async function signup(username, password) {
   return data.user;
 }
 
-async function changePassword(username, old_password, new_password) {
+async function changePassword(username, oldPassword, newPassword) {
   const data = await request(`${authURL}/password`, {
     method: "PATCH",
-    body: JSON.stringify({ username, old_password, new_password }),
+    body: JSON.stringify({ username, oldPassword, newPassword }),
   });
-  return data;
+  return data.success;
 }
 
 async function getAllUsers() {
