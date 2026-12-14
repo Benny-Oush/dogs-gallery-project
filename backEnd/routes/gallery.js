@@ -1,6 +1,5 @@
 const express = require("express");
 const {
-  loginOrCreateUser,
   changeProfilePicture,
   deleteUser,
   getAllUsers,
@@ -10,6 +9,7 @@ const {
 } = require("../controllers/gallery.js");
 
 const router = new express.Router();
+
 
 router.get("/favorites/:username", async (req, res) => {
   try {
@@ -69,16 +69,6 @@ router.delete("/user/:username", async (req, res) => {
     } else {
       res.status(200).json({ success: true, result });
     }
-  } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
-  }
-});
-
-router.post("/login", async (req, res) => {
-  try {
-    const { username, profile_picture } = req.body;
-    const result = await loginOrCreateUser(username, profile_picture);
-    res.status(200).json({ success: true, result });
   } catch (err) {
     res.status(400).json({ success: false, error: err.message });
   }

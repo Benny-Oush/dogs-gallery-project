@@ -1,24 +1,6 @@
 const User = require("../models/users.js");
 const Favorite = require("../models/favorites.js");
 
-async function loginOrCreateUser(username, profile_picture = null) {
-  const userData = {};
-  if (profile_picture) {
-    userData.profile_picture = profile_picture;
-  }
-  const user = await User.findOneAndUpdate(
-    { username },
-    { $setOnInsert: userData },
-    {
-      upsert: true,
-      returnDocument: "after",
-      runValidators: true,
-      setDefaultsOnInsert: true,
-    },
-  );
-  return user;
-}
-
 async function changeProfilePicture(username, profile_picture) {
   const user = await User.findOneAndUpdate(
     { username },
@@ -61,7 +43,6 @@ async function removeFavoritePicture(username, image_url) {
 }
 
 module.exports = {
-  loginOrCreateUser,
   changeProfilePicture,
   deleteUser,
   getAllUsers,

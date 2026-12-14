@@ -1,4 +1,5 @@
 const baseURL = "http://localhost:3000/gallery";
+const authURL = "http://localhost:3000/authentication";
 const dogApiURL = "https://dog.ceo/api";
 
 async function request(url, options = {}) {
@@ -13,12 +14,29 @@ async function request(url, options = {}) {
   }
   return data;
 }
-async function loginOrCreateUser(username, profile_picture = null) {
-  const data = await request(`${baseURL}/login`, {
+
+async function login(username, password) {
+  const data = await request(`${authURL}/login`, {
     method: "POST",
-    body: JSON.stringify({ username, profile_picture }),
+    body: JSON.stringify({ username, password }),
   });
-  return data.result;
+  return data.user;
+}
+
+async function signup(username, password) {
+  const data = await request(`${authURL}/signup`, {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+  return data.user;
+}
+
+async function changePassword(username, old_password, new_password) {
+  const data = await request(`${authURL}/password`, {
+    method: "PATCH",
+    body: JSON.stringify({ username, old_password, new_password }),
+  });
+  return data;
 }
 
 async function getAllUsers() {
@@ -88,7 +106,9 @@ async function getBreedImages(breed) {
 }
 
 export {
-  loginOrCreateUser,
+  login,
+  signup,
+  changePassword,
   getAllUsers,
   changeProfilePicture,
   deleteUser,

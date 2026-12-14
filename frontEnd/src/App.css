@@ -98,13 +98,23 @@
   width: 100%;
 }
 
-.user-menu button:nth-of-type(2) {
+.user-menu .danger-button {
   color: #a63e3e;
   background: #fff1ef;
 }
 
-.user-menu button:nth-of-type(2):hover {
+.user-menu .danger-button:hover:not(:disabled) {
   background: #ffe4df;
+}
+
+.user-menu .secondary-button {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+.user-menu .secondary-button:hover:not(:disabled) {
+  background: #d8ebe1;
 }
 
 .login-form {
@@ -115,6 +125,27 @@
 
 .login-form input {
   width: 100%;
+}
+
+.menu-notification {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.menu-notification.error {
+  color: var(--danger);
+  background: #fff1ef;
+  border: 1px solid #f4c6c0;
+}
+
+.menu-notification.success {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 }
 
 .app-content {
