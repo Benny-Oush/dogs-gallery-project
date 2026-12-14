@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { deleteUser, loginOrCreateUser } from "../utils/api";
+import {
+  deleteUser,
+  loginOrCreateUser,
+  login,
+  signup,
+  changePassword,
+} from "../utils/api";
 
 const DEFAULT_AVATAR =
   "https://cdn-icons-png.flaticon.com/512/8742/8742495.png";

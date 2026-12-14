@@ -7,6 +7,7 @@ const {
   getUserFavoritePictures,
   addFavoritePicture,
   removeFavoritePicture,
+  updateUserPasswords,
 } = require("../controllers/gallery.js");
 
 const router = new express.Router();
