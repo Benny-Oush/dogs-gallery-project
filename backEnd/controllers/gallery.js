@@ -22,7 +22,7 @@ async function deleteUser(username) {
 }
 
 async function getAllUsers() {
-  const users = await User.find();
+  const users = await User.find().select("username profile_picture");
   return users;
 }
 
